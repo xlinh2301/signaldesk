@@ -5,6 +5,7 @@ import Link from "next/link";
 import { api, CrawlResultRow } from "../lib/api";
 import { Lang, UrlInputPanel } from "../components/UrlInputPanel";
 import { CrawlerTable } from "../components/CrawlerTable";
+import { CrawlBoopBot } from "../components/CrawlBoopBot";
 
 const MAX_CONCURRENCY = 2;
 
@@ -134,6 +135,9 @@ export default function Home() {
   };
 
   const resolvedCount = rows.filter((row) => row.status === "done" || row.status === "error").length;
+  const successCount = rows.filter((row) => row.ok).length;
+  const errorCount = rows.filter((row) => row.status === "error").length;
+  const anyCrawling = isCrawling || rows.some((row) => row.status === "crawling");
 
   return (
     <div className="workbench-shell">
@@ -173,6 +177,15 @@ export default function Home() {
         </section>
 
         <UrlInputPanel onStartCrawl={crawlUrls} isCrawling={isCrawling} lang={lang} />
+
+        <CrawlBoopBot
+          active={anyCrawling}
+          resolvedCount={resolvedCount}
+          totalCount={rows.length}
+          successCount={successCount}
+          errorCount={errorCount}
+          lang={lang}
+        />
 
         <section className="pulse-rail" aria-live="polite">
           <div className={isCrawling ? "pulse-orb active" : "pulse-orb"} />

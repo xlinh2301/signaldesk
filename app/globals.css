@@ -72,6 +72,11 @@ textarea::placeholder { color: #555b6e; }
 .button:disabled, .retry-button:disabled { cursor: not-allowed; opacity: .45; }
 .inline-error { margin: 16px 0 0; font-size: 12px; }
 .pulse-rail { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 16px 20px; border: 1px solid var(--line); background: #0d0f15; }
+.boop-crawler-popup { display: flex; align-items: center; gap: 20px; margin: 18px 0; padding: 16px 24px; border: 1px solid var(--cyan); background: radial-gradient(circle at 12% 50%, rgba(93, 228, 230, .16), rgba(164, 119, 255, .08) 55%, rgba(16, 18, 25, .95)); box-shadow: 0 12px 34px rgba(0, 0, 0, .45), 0 0 24px rgba(93, 228, 230, .14); animation: boopPopIn .28s cubic-bezier(.2, .9, .3, 1); }
+.boop-avatar-stage { width: 112px; height: 112px; border-radius: 24px; background: #f4f5f8; border: 2px solid var(--violet-hi); display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 6px 20px rgba(164, 119, 255, .28); }
+.boop-speech strong { display: block; color: var(--cyan); font: 600 15px var(--sans); margin-bottom: 4px; }
+.boop-speech span { display: block; color: var(--soft); font: 12px var(--mono); }
+@keyframes boopPopIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .pulse-orb { width: 10px; height: 10px; border: 1px solid var(--muted); border-radius: 50%; }
 .pulse-orb.active { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 20px var(--cyan); animation: pulse 1.4s infinite; }
 .pulse-rail strong { display: block; font: 10px var(--mono); color: var(--cyan); letter-spacing: .12em; }
