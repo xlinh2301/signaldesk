@@ -1,0 +1,5 @@
+timestamp,phase,command_or_event,result,evidence
+2026-09-17T00:00:00+07:00,deploy,"npx --yes vercel@latest deploy --prod --yes",READY,"dpl_ByNt2X21Rmog1n4dNivy6TKsGpZw; production alias https://vercel-light-ashy.vercel.app"
+2026-09-17T00:00:00+07:00,smoke,"GET /",200,"Next.js HTML response; title Vercel Light Crawler"
+2026-09-17T00:00:00+07:00,smoke,"GET /api/health",200,"{\"status\":\"ok\"}"
+2026-09-17T00:00:00+07:00,smoke,"POST /api/auth/register",502,"{\"detail\":\"Database is not configured for Vercel\"}"

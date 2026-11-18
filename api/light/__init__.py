@@ -1,0 +1,1 @@
+"""Light-edition application boundaries."""

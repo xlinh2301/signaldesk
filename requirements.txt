@@ -1,0 +1,10 @@
+fastapi==0.117.1
+SQLAlchemy==2.0.46
+psycopg[binary]==3.3.3
+alembic==1.18.4
+curl-cffi==0.14.0
+yt-dlp==2024.12.13
+cryptography==41.0.7
+openpyxl==3.1.5
+python-multipart==0.0.20
+httpx==0.28.1
