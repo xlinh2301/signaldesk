@@ -546,3 +546,4 @@ def test_export_rows_to_xlsx_integrity():
     assert row2[1] == "facebook"
     assert row2[2] == "Error"
     assert row2[10] == "Post removed or private"
+

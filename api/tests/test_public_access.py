@@ -72,3 +72,57 @@ def test_anonymous_spreadsheet_extract_and_export_are_public() -> None:
 
     assert extracted == {"urls": ["https://www.instagram.com/p/demo/"], "count": 1}
     assert exported.media_type == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def test_tiktok_rehydration_ssr_extraction_and_runner_fallback(monkeypatch) -> None:
+    import json as _json
+    from types import SimpleNamespace
+    from api.light.extractors.tiktok_extractor import normalizer, runner
+
+    raw_url = "https://www.tiktok.com/@dung.mat_ket_noi/photo/7658861391901740308?is_from_webapp=1&sender_device=pc"
+    assert normalizer.resolve(raw_url) == "https://www.tiktok.com/@dung.mat_ket_noi/video/7658861391901740308"
+    assert normalizer.extract_video_id(raw_url) == "7658861391901740308"
+
+    payload = {
+        "__DEFAULT_SCOPE__": {
+            "webapp.video-detail": {
+                "statusCode": 0,
+                "itemInfo": {
+                    "itemStruct": {
+                        "id": "7658861391901740308",
+                        "desc": "Test Billiards #billiards",
+                        "createTime": "1783217637",
+                        "author": {"uniqueId": "dung.mat_ket_noi", "nickname": "DŨNG ĐÂY"},
+                        "music": {"title": "nhạc nền", "authorName": "Billiards"},
+                        "video": {"duration": 5, "originCover": "https://example.com/cover.jpg"},
+                        "statsV2": {
+                            "playCount": "5800000",
+                            "diggCount": "90600",
+                            "commentCount": "2412",
+                            "shareCount": "17000",
+                            "collectCount": "4845",
+                        },
+                    }
+                },
+            }
+        }
+    }
+    html = f'<html><body><script id="__UNIVERSAL_DATA_FOR_REHYDRATION__" type="application/json">{_json.dumps(payload)}</script></body></html>'
+
+    def fake_get(url, headers=None, timeout=None, follow_redirects=True, proxy=None):
+        resp = SimpleNamespace()
+        resp.status_code = 200
+        resp.text = html
+        resp.raise_for_status = lambda: None
+        return resp
+
+    monkeypatch.setattr("httpx.get", fake_get)
+    meta = runner.run("https://www.tiktok.com/@dung.mat_ket_noi/video/7658861391901740308?is_from_webapp=1")
+    assert meta.view == 5800000
+    assert meta.like == 90600
+    assert meta.comment == 2412
+    assert meta.share == 17000
+    assert meta.save == 4845
+    assert meta.author_username == "dung.mat_ket_noi"
+    assert meta.hashtags == ["billiards"]
+
