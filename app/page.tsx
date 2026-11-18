@@ -104,9 +104,58 @@ export default function Home() {
         </section>
 
         <CrawlerTable rows={rows} onRowChange={updateRow} onRecrawlRow={retryRow} onClearRows={() => setRows([])} recrawlingIndices={new Set(rows.map((row, index) => row.status === "crawling" ? index : -1).filter((index) => index >= 0))} />
+
+        <section className="support-grid" aria-label="Support and feature requests">
+          <div className="support-card coffee-card">
+            <div className="support-copy">
+              <p className="eyebrow">BUY ME A COFFEE / SUPPORT</p>
+              <h3>Thấy công cụ hữu ích? Mời mình ly cà phê nhé ☕</h3>
+              <p>
+                Quét mã QR bên cạnh để ủng hộ duy trì server &amp; proxy crawl miễn phí cho cộng đồng.
+              </p>
+              <a
+                className="button secondary support-link"
+                href="https://drive.google.com/file/d/1EhVygG6zxx0UhjPTsaY35pZtxPVe_Yhf/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Mở ảnh QR gốc ↗
+              </a>
+            </div>
+            <a
+              className="qr-frame"
+              href="https://drive.google.com/file/d/1EhVygG6zxx0UhjPTsaY35pZtxPVe_Yhf/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
+              title="Quét mã QR ủng hộ"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://drive.google.com/thumbnail?id=1EhVygG6zxx0UhjPTsaY35pZtxPVe_Yhf&sz=w600"
+                alt="QR chuyển khoản Buy Me a Coffee"
+                loading="lazy"
+              />
+              <span>SCAN QR TO SUPPORT</span>
+            </a>
+          </div>
+
+          <div className="support-card contact-card">
+            <p className="eyebrow">CUSTOM FEATURES / CONTACT</p>
+            <h3>Cần thêm tính năng hoặc tích hợp riêng?</h3>
+            <p>
+              Nếu bạn cần mở rộng thêm nền tảng, nâng giới hạn batch, xuất báo cáo tuỳ chỉnh hoặc hỗ trợ kỹ thuật, hãy liên hệ trực tiếp qua email:
+            </p>
+            <a className="contact-mail" href="mailto:nxlinh2301@gmail.com">
+              ✉ nxlinh2301@gmail.com
+            </a>
+          </div>
+        </section>
       </main>
 
-      <footer className="workbench-footer"><span>BUILT FOR PUBLIC DATA WORKFLOWS</span><span>NO LOGIN · NO DATABASE · NO HISTORY</span></footer>
+      <footer className="workbench-footer">
+        <span>BUILT FOR PUBLIC DATA WORKFLOWS</span>
+        <span>CONTACT: <a href="mailto:nxlinh2301@gmail.com">NXLINH2301@GMAIL.COM</a> · NO LOGIN · NO HISTORY</span>
+      </footer>
     </div>
   );
 }
