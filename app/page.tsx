@@ -6,6 +6,7 @@ import { api, CrawlResultRow } from "../lib/api";
 import { Lang, UrlInputPanel } from "../components/UrlInputPanel";
 import { CrawlerTable } from "../components/CrawlerTable";
 import { CrawlBoopBot } from "../components/CrawlBoopBot";
+import { SeasonalScene, SeasonMode } from "../components/SeasonalScene";
 
 const MAX_CONCURRENCY = 2;
 
@@ -87,6 +88,7 @@ function guessPlatform(url: string) {
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("vi");
+  const [seasonMode, setSeasonMode] = useState<SeasonMode>("auto");
   const [rows, setRows] = useState<CrawlResultRow[]>([]);
   const [isCrawling, setIsCrawling] = useState(false);
   const t = PAGE_COPY[lang];
@@ -245,6 +247,8 @@ export default function Home() {
       </header>
 
       <main className="workbench-main">
+        <SeasonalScene mode={seasonMode} onModeChange={setSeasonMode} lang={lang} />
+
         <section className="hero-section">
           <div className="hero-copy">
             <div className="eyebrow-pill">
